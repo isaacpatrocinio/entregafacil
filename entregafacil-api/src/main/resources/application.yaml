@@ -1,0 +1,12 @@
+spring:
+  application:
+    name: entregafacil
+
+  datasource:
+    url: jdbc:postgresql://localhost:15432/entregafacil
+    username: sa
+    password: sa
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: validate
