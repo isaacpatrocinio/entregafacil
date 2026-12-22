@@ -1,7 +1,7 @@
 package br.com.isaacpatrocinio.entregafacil.dominio.entregador.model;
 
 public enum StatusEntregador {
-    ATIVO,
+    DISPONIVEL,
     EM_ROTA,
     INATIVO
 }
