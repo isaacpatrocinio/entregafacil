@@ -18,7 +18,7 @@ public class PedidoEntity {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
-    @Column(nullable = false, unique = true)
+    @Column(nullable = false)
     private String codigo;
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "empresa_id", nullable = false)
@@ -34,9 +34,12 @@ public class PedidoEntity {
     private Endereco enderecoEntrega;
     @Column(precision = 18, scale = 2)
     private BigDecimal valor;
-    @Column
+    @Column(nullable = false)
     @Enumerated(value = EnumType.STRING)
     private StatusPedido status;
+    @Column(nullable = false)
+    @Enumerated(value = EnumType.STRING)
+    private FormaPagamento formaPagamento;
     @Column
     private Instant criadoEm;
     @Column

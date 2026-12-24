@@ -7,6 +7,7 @@ import br.com.isaacpatrocinio.entregafacil.dominio.entregador.model.StatusEntreg
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 @Service
 public class EntregadorService {
@@ -26,6 +27,7 @@ public class EntregadorService {
         return mapper.toResponseDto(entity);
     }
 
+    @Transactional(readOnly = true)
     public Page<EntregadorResponseDto> obterTodos(Pageable pageable) {
         var listaEntity = repository.findAll(pageable);
         return listaEntity.map(mapper::toResponseDto);

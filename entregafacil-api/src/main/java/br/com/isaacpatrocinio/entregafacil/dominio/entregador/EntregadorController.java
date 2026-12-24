@@ -4,14 +4,15 @@ import br.com.isaacpatrocinio.entregafacil.dominio.entregador.dto.EntregadorRequ
 import br.com.isaacpatrocinio.entregafacil.dominio.entregador.dto.EntregadorResponseDto;
 import jakarta.validation.Valid;
 import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.data.web.PageableDefault;
 import org.springframework.data.web.PagedModel;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
-@RequestMapping(value = "/entregadores")
 @RestController
+@RequestMapping(value = "/entregadores")
 public class EntregadorController {
 
     private final EntregadorService service;
@@ -29,7 +30,7 @@ public class EntregadorController {
 
     @GetMapping
     public ResponseEntity<PagedModel<EntregadorResponseDto>> obterTodos(
-            @PageableDefault(size = 10, sort = "nome") Pageable pageable
+            @PageableDefault(size = 10, sort = "nome", direction = Sort.Direction.ASC) Pageable pageable
     ) {
         return ResponseEntity.ok(new PagedModel<>(service.obterTodos(pageable)));
     }

@@ -4,6 +4,7 @@ import br.com.isaacpatrocinio.entregafacil.common.exceptions.ValidationException
 import br.com.isaacpatrocinio.entregafacil.common.validation.CampoInvalido;
 import br.com.isaacpatrocinio.entregafacil.common.validation.ErrorResponse;
 import org.springframework.dao.DataIntegrityViolationException;
+import org.springframework.data.core.PropertyReferenceException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageNotReadableException;
@@ -15,6 +16,7 @@ import tools.jackson.databind.exc.InvalidFormatException;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.List;
 import java.util.stream.Collectors;
 
 @RestControllerAdvice
@@ -65,6 +67,22 @@ public class GlobalExceptionHandler {
             campos.add(new CampoInvalido(campo, "Valor inválido. Valores aceitos: " + valoresValidos));
         }
         var response = new ErrorResponse(LocalDateTime.now(), status.value(), "Formato inválido.", campos);
+        return ResponseEntity.status(status).body(response);
+    }
+
+    @ExceptionHandler(PropertyReferenceException.class)
+    public ResponseEntity<ErrorResponse> handlePropertyReferenceException(
+            PropertyReferenceException e
+    ) {
+        var status = HttpStatus.UNPROCESSABLE_CONTENT;
+        var campos = List.of(new CampoInvalido("sort", "Campo de ordenação inválido: " + e.getPropertyName()));
+        var response = new ErrorResponse(
+                LocalDateTime.now(),
+                status.value(),
+                "Dados inválidos enviados como parâmetro.",
+                campos
+        );
+
         return ResponseEntity.status(status).body(response);
     }
 }

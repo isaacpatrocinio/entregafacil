@@ -9,6 +9,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 @Service
 public class EmpresaService {
@@ -37,6 +38,7 @@ public class EmpresaService {
         return mapper.toResponseDto(entity);
     }
 
+    @Transactional(readOnly = true)
     public Page<EmpresaResponseDto> obterTodos(Pageable pageable) {
         var listaEntity = repository.findAll(pageable);
         return listaEntity.map(mapper::toResponseDto);
